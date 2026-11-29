@@ -16,23 +16,23 @@
 Developer: Pixelaqua<br>
 Draft date: 29 November 2026</p>
 
-<p>OptiWipe helps you delete files, keep private files in an encrypted vault, find unneeded files, prepare a phone for sale and review basic privacy settings. This policy explains what the app uses and why. The short version: <strong>everything happens on your phone</strong>, there is <strong>no account</strong>, we run <strong>no servers that receive your data</strong>, and the only network traffic comes from the ads that keep the app free.</p>
+<p>OptiWipe helps you delete files, keep private files in an encrypted vault, find unneeded files, prepare a phone for sale and review basic privacy settings. File processing happens on your phone and there is no account. Google advertising services may process technical information as described below. Files or reports you choose to export or share are provided to the destination you select.</p>
 
 <h2>1. Files and storage</h2>
 <ul>
 <li><strong>File Shredder and Storage Scanner</strong> list your photos, videos and audio through Android's media library (permissions <code>READ_MEDIA_IMAGES</code>, <code>READ_MEDIA_VIDEO</code>, <code>READ_MEDIA_AUDIO</code>, or <code>READ_EXTERNAL_STORAGE</code> on Android 12 and older), and other files only in the files or folders you choose with Android's system picker. File names, sizes and thumbnails are read on the device to show you the list. <strong>Nothing is uploaded.</strong></li>
-<li>Files are deleted only after you select them and confirm, and Android shows its own confirmation. OptiWipe then re-checks whether each file is gone. This is <em>standard deletion</em>; OptiWipe does not claim that deleted data was physically overwritten.</li>
+<li>Files are deleted only after you select them and confirm. Depending on Android version and storage provider, Android may also show its own confirmation. OptiWipe checks the result; deletion can fail. This is <em>standard deletion</em>; OptiWipe does not claim that deleted data was physically overwritten.</li>
 <li>OptiWipe does not use the broad "All files access" permission, and never reads or deletes other apps' private data, caches or system files.</li>
 <li>The scanner computes SHA-1 hashes of file contents on the device to find duplicates. The hashes are kept in memory during the scan and are not stored.</li>
 </ul>
 
 <h2>2. Secure Vault</h2>
 <ul>
-<li>Files you add are encrypted on the device with AES-256-GCM and stored in the app's private storage. The encryption key is held in the Android Keystore (hardware-backed where the phone supports it) and never leaves it. File names and types are inside the encrypted data.</li>
+<li>Files you add are encrypted on the device with AES-256-GCM and stored in the app's private storage. Each file has a data key protected by a master key held in Android Keystore, which may be hardware-backed. File names and types are inside the encrypted data.</li>
 <li>Your vault PIN is stored only as a salted PBKDF2 hash on the device. If you enable biometric unlock, Android's biometric system does the checking: OptiWipe never receives your fingerprint or face data, only a yes/no answer.</li>
 <li>Vault data is excluded from Android backups and device transfers. The PIN cannot be recovered; if you forget it, the only option is to destroy the vault.</li>
-<li>"Destroy vault key" deletes the Keystore key and all encrypted files permanently. We cannot restore them.</li>
-<li>When you open a file in another app, a temporary decrypted copy is created in the app's private cache and deleted when you leave or lock the vault. When you export, the decrypted copy is written where you choose.</li>
+<li>"Destroy vault key" attempts to delete the Keystore master key and encrypted files and reports the result. Losing the key prevents the app from opening the encrypted vault files; we cannot restore the key.</li>
+<li>When you open a file in another app, a temporary decrypted copy is created in the app's private cache. The app attempts to remove these copies on lock, exit or startup, but deletion is not guaranteed. Other apps may retain copies. When you export, the decrypted copy is written where you choose.</li>
 <li>Screenshots and screen recording are blocked inside the vault screens.</li>
 </ul>
 
@@ -51,7 +51,7 @@ Draft date: 29 November 2026</p>
 <li>device and app information (model, OS version, app version, language, time zone, network type);</li>
 <li>ad interaction and performance data, crash and diagnostic data of the ads SDK.</li>
 </ul>
-<p>We do not receive this information in a form that identifies you. In the European Economic Area, the United Kingdom and Switzerland, the app asks for your consent with Google's consent form (UMP) before ads are requested, and you can change your choice at any time from <em>Settings &rarr; Ad privacy settings</em> when it is offered. On Android you can also reset your advertising ID or opt out of ads personalization in <em>Settings &rarr; Google &rarr; Ads</em>. Ads are never shown during or immediately before a deletion confirmation. See <a href="https://policies.google.com/technologies/ads">how Google uses data in ads</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+<p>The app uses Google's User Messaging Platform (UMP) to request updated consent information and show a privacy message when required and configured. When UMP requires a privacy-options entry point, it is shown in Settings. Android's advertising privacy controls are also available in device settings. See <a href="https://policies.google.com/technologies/ads">how Google uses data in ads</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
 
 <h2>5. Permissions summary</h2>
 <ul>
@@ -66,14 +66,14 @@ Draft date: 29 November 2026</p>
 <li>We do not sell personal data.</li>
 <li>We do not run analytics or tracking SDKs of our own and do not create user profiles.</li>
 <li>We do not collect names, emails, phone numbers or any account information (there are no accounts).</li>
-<li>We do not upload your files, file lists, hashes, device facts, vault contents or reports.</li>
+<li>We do not upload your files, file lists, hashes, device facts, vault contents or reports to our servers. If you choose to export or share a file or report, it is provided to the destination you select.</li>
 </ul>
 
 <h2>7. Children</h2>
 <p>OptiWipe is a general-audience tool and is <strong>not directed to children under 13</strong> (or under 16 where local law sets a higher age). We do not knowingly collect personal information from children. Ads are limited to a family-friendly content rating.</p>
 
 <h2>8. Your rights</h2>
-<p>Because we do not hold personal data about you, there is nothing to access or delete on our side. Uninstalling the app deletes everything it stores on your phone. Requests about data processed by Google through its ads and Play services can be made through your Google Account (<a href="https://myaccount.google.com/data-and-privacy">Data &amp; privacy</a>). If you are in the EEA, UK or Switzerland you have the rights of access, rectification, erasure, restriction, portability and objection, and can withdraw consent at any time.</p>
+<p>Uninstalling the app removes its private data; copies exported or shared elsewhere may remain. Requests about data processed by Google through its ads and Play services can be made through your Google Account (<a href="https://myaccount.google.com/data-and-privacy">Data &amp; privacy</a>). If you are in the EEA, UK or Switzerland you may have rights of access, rectification, erasure, restriction, portability and objection, and to withdraw consent. Contact us below with questions about your rights.</p>
 
 <h2>9. Security</h2>
 <p>Processing is local. Vault files use AES-256-GCM with per-file keys wrapped by an Android Keystore key. No tool can guarantee that data deleted from ordinary storage is physically unrecoverable; see the in-app explanation "Deletion vs. secure erasure".</p>
